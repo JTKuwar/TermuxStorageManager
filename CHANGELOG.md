@@ -56,6 +56,6 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Basic Termux scan and cleanup preview/execution flow.
 - Initial helper setup and pairing protocol.
 
-[Unreleased]: https://github.com/<your-username>/TermuxStorageManager/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/<your-username>/TermuxStorageManager/releases/tag/v0.2.0
-[0.1.0]: https://github.com/<your-username>/TermuxStorageManager/releases/tag/v0.1.0
+[Unreleased]: https://github.com/JTKuwar/TermuxStorageManager/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JTKuwar/TermuxStorageManager/releases/tag/v0.2.0
+[0.1.0]: https://github.com/JTKuwar/TermuxStorageManager/releases/tag/v0.1.0

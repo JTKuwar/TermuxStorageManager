@@ -65,8 +65,8 @@ If you prefer to install the helper from a checkout instead:
 
 ```bash
 pkg install git jq
-git clone <your-repository-url>
-cd <repository-directory>/termux-helper
+git clone https://github.com/JTKuwar/TermuxStorageManager
+cd TermuxStorageManager/termux-helper
 bash install.sh
 ```
 
@@ -94,8 +94,8 @@ Then in the app: select the shared folder, tap **Pair helper**, and run the setu
 - A configured `local.properties` with `sdk.dir` or an Android SDK environment variable
 
 ```bash
-git clone <your-repository-url>
-cd <repository-directory>
+git clone https://github.com/JTKuwar/TermuxStorageManager
+cd TermuxStorageManager
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
