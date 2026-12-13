@@ -1,0 +1,61 @@
+# Gradle and Android build output
+.gradle/
+build/
+app/build/
+app/release/
+captures/
+output.json
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Internal release-audit notes, not part of the public source tree
+PROJECT_AUDIT.md
+
+# Machine-specific configuration
+local.properties
+keystore.properties
+secrets.properties
+google-services.json
+
+# Signing material and keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Credentials and environment files
+.env
+.env.*
+*.properties.bak
+*.bak
+*.orig
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+.fleet/
+*.swp
+*.swo
+*~
+
+# Native build output
+.externalNativeBuild/
+.cxx/
+obj/
+jniLibs/
+
+# Test and coverage output
+reports/
+coverage/
+*.hprof
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db

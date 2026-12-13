@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 Termux Storage Manager contributors
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+
+<resources>
+    <string name="app_name">Termux Storage Manager</string>
+    <string name="app_subtitle">Storage analysis and safe cleanup for Termux</string>
+
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_scanner">Scanner</string>
+    <string name="nav_cleanup">Cleanup</string>
+    <string name="nav_packages">Packages</string>
+    <string name="nav_history">History</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_scan_now">Scan Now</string>
+    <string name="action_review_cleanup">Review Cleanup</string>
+    <string name="action_protected_folders">Protected Folders</string>
+    <string name="action_package_manager">Package Manager</string>
+    <string name="action_cleanup_history">Cleanup History</string>
+
+    <string name="device_storage_title">Device storage</string>
+    <string name="device_storage_used">%1$s used of %2$s</string>
+    <string name="device_storage_available">%1$s available</string>
+    <string name="storage_breakdown_title">Storage breakdown</string>
+    <string name="termux_home_title">Termux home</string>
+    <string name="termux_prefix_title">Termux prefix</string>
+    <string name="reclaimable_title">Potentially reclaimable</string>
+    <string name="recovered_title">Recovered by this app</string>
+    <string name="protected_count_title">Protected directories</string>
+    <string name="last_scan_title">Last scan</string>
+    <string name="last_scan_never">Never</string>
+    <string name="largest_directories_title">Largest directories</string>
+    <string name="cleanup_trend_title">Cleanup history</string>
+    <string name="no_data_yet">No scan data yet</string>
+    <string name="unknown">Unknown</string>
+    <string name="not_available">Not available</string>
+
+    <string name="integration_title">Termux integration</string>
+    <string name="integration_status_title">Integration status</string>
+    <string name="integration_status_unpaired">Not paired</string>
+    <string name="integration_status_ready">Ready</string>
+    <string name="integration_status_unknown">Unknown</string>
+    <string name="integration_status_error">Error</string>
+    <string name="integration_select_folder">Select shared folder</string>
+    <string name="integration_pair_helper">Pair helper</string>
+    <string name="integration_grant_permission">Grant RUN_COMMAND permission</string>
+    <string name="integration_open_termux">Open Termux</string>
+    <string name="integration_copy_setup_command">Copy setup command</string>
+    <string name="integration_setup_instructions">Install the helper in Termux, select the shared folder, pair, then run the setup command inside Termux. No Termux data is readable by this app without the helper.</string>
+    <string name="integration_folder_selected">Shared folder selected</string>
+    <string name="integration_folder_missing">Shared folder not selected</string>
+    <string name="integration_termux_missing">Termux is not installed</string>
+    <string name="integration_permission_missing">RUN_COMMAND permission not granted</string>
+    <string name="integration_pairing_written">Pairing file written. Run the setup command in Termux.</string>
+    <string name="integration_ping_ok">Helper responded. Integration is ready.</string>
+    <string name="integration_ping_failed">Helper did not respond: %1$s</string>
+
+    <string name="setup_command">bash ~/.termux-manager/termux_manager.sh setup</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+
+    <string name="status_safe">GREEN</string>
+    <string name="status_caution">YELLOW</string>
+    <string name="status_danger">RED</string>
+
+    <string name="coming_soon_title">%1$s</string>
+    <string name="coming_soon_body">This module is implemented in a later build phase. No storage data is modified.</string>
+
+    <string name="notification_channel_monitoring">Storage monitoring</string>
+    <string name="notification_channel_monitoring_desc">Scheduled scans, reminders and low-storage warnings</string>
+    <string name="notification_channel_cleanup">Cleanup results</string>
+    <string name="notification_channel_cleanup_desc">Results of user-approved cleanup operations</string>
+    <string name="notification_low_storage_title">Low storage</string>
+    <string name="notification_low_storage_body">Only %1$s remains available. Open Termux Storage Manager to review safe cleanup options.</string>
+    <string name="notification_scan_reminder_title">Weekly storage scan</string>
+    <string name="notification_scan_reminder_body">Run a new Termux storage scan to refresh your storage report.</string>
+
+    <string name="phase_not_available">Available in build phase %1$s</string>
+    <string name="error_no_shared_folder">Select the shared folder in Settings first.</string>
+    <string name="error_not_paired">Pair the Termux helper in Settings first.</string>
+    <string name="error_termux_missing">Termux is not installed.</string>
+    <string name="error_run_command_denied">Termux RUN_COMMAND permission is not granted, or allow-external-apps is disabled in Termux.</string>
+    <string name="error_helper_timeout">Timed out waiting for the Termux helper.</string>
+    <string name="error_invalid_response">The Termux helper returned an invalid response.</string>
+    <string name="error_invalid_path">Invalid or disallowed path.</string>
+    <string name="error_protected_path">This path is protected.</string>
+
+    <string name="protected_defaults_note">Suggested protected paths are stored locally and enforced again by the Termux helper.</string>
+    <string name="protected_add">Add protected path</string>
+    <string name="protected_remove">Remove</string>
+    <string name="protected_none">No protected directories configured.</string>
+
+    <string name="history_recovered_total">Total recovered</string>
+    <string name="history_operations_total">Operations</string>
+
+    <string name="cleanup_summary">Safe candidates: %1$s across %2$d paths</string>
+    <string name="cleanup_selected">Selected: %1$s</string>
+    <string name="cleanup_empty">No cleanup candidates yet. Run a scan from the Dashboard first.</string>
+    <string name="cleanup_red_note">GREEN and YELLOW items can be selected. RED-protected paths are never offered for deletion. The helper revalidates every path and the original scan manifest before deleting.</string>
+    <string name="cleanup_select_all">Select all safe candidates</string>
+    <string name="cleanup_preview_selected">Preview selected</string>
+    <string name="cleanup_none_selected">Select at least one candidate.</string>
+    <string name="cleanup_preview_title">Confirm cleanup preview</string>
+    <string name="cleanup_preview_message">The helper will delete %2$d selected path(s), currently measuring %1$s. Nothing is deleted until you confirm.</string>
+    <string name="cleanup_delete">Delete selected</string>
+    <string name="cleanup_deleted">Cleanup completed: %1$s recovered.</string>
+    <string name="cleanup_partial">Cleanup finished with %1$d failed path(s).</string>
+    <string name="cleanup_failed">Cleanup failed: %1$s</string>
+    <string name="cleanup_preview_failed">Preview failed: %1$s</string>
+    <string name="cleanup_failed_title">Cleanup error</string>
+
+    <string name="scanner_summary">Termux home %1$s · prefix %2$s · %3$s reclaimable</string>
+    <string name="scanner_meta">Scanned %1$s · helper %2$s · %3$d protected paths</string>
+    <string name="scanner_candidates_title">Cleanup candidates</string>
+    <string name="scanner_directories_title">Largest Termux home directories</string>
+    <string name="scanner_empty">No scan data yet. Run a scan to inspect Termux storage.</string>
+    <string name="scanner_candidate_line">%1$s · %2$s · %3$s</string>
+    <string name="scanner_directory_line">%1$s · %2$s · %3$d files · %4$d directories</string>
+
+    <string name="history_summary">%1$s recovered across %2$d operations</string>
+    <string name="history_empty">No cleanup history yet. Approved deletions will appear here.</string>
+    <string name="history_entry_title">%1$s · %2$s</string>
+    <string name="history_entry_success">Deleted %1$s</string>
+    <string name="history_entry_failed">Failed: %1$s</string>
+
+    <string name="packages_loading">Reading installed package inventory…</string>
+    <string name="packages_summary">%1$d installed packages · %2$s installed</string>
+    <string name="packages_cache">APT download cache: %1$s</string>
+    <string name="packages_largest_title">Installed packages</string>
+    <string name="packages_empty">No package inventory available. Pair the helper and tap Refresh.</string>
+    <string name="packages_no_results">No packages match your search.</string>
+    <string name="packages_refresh">Refresh packages</string>
+    <string name="packages_failed">Package list failed: %1$s</string>
+    <string name="packages_meta">%1$s · %2$s</string>
+    <string name="packages_version_unknown">unknown version</string>
+    <string name="packages_protected_label">protected</string>
+    <string name="packages_locked">Protected</string>
+    <string name="packages_remove">Remove</string>
+    <string name="packages_remove_title">Remove %1$s?</string>
+    <string name="packages_remove_message">The helper will run apt-get remove for %1$s (%2$s installed). Other packages that depend on it may break. Configuration files are kept.</string>
+    <string name="packages_remove_blocked">%1$s is an essential or helper package and cannot be removed.</string>
+    <string name="packages_removed">%1$s removed · %2$s freed.</string>
+    <string name="packages_remove_failed">Package removal failed: %1$s</string>
+    <string name="packages_clear_cache">Clear APT cache</string>
+    <string name="packages_clear_cache_title">Clear APT cache?</string>
+    <string name="packages_clear_cache_message">The helper will delete %1$s of downloaded .deb files. APT re-downloads them when needed.</string>
+    <string name="packages_cache_cleared">APT cache cleared · %1$s freed.</string>
+    <string name="packages_cache_clear_failed">Cache cleanup failed: %1$s</string>
+    <string name="packages_no_cache">The APT cache is already empty.</string>
+    <string name="packages_search_hint">Search installed packages</string>
+
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_continue">Continue</string>
+    <string name="dialog_delete">Delete</string>
+    <string name="dialog_backup_first">Back up first</string>
+
+    <string name="storage_used_short">used</string>
+    <string name="storage_available_short">free</string>
+    <string name="storage_breakdown_device_only">Showing device-wide storage. Termux figures appear after a scan.</string>
+    <string name="termux_not_scanned">Run a scan to measure Termux home, prefix and reclaimable space.</string>
+    <string name="integration_testing">Checking Termux integration…</string>
+    <string name="scan_in_progress">Scanning Termux storage… This can take a minute.</string>
+    <string name="scan_completed">Scan complete: %1$s across %2$d candidate(s).</string>
+    <string name="scan_completed_none">Scan complete. No safe cleanup candidates were found.</string>
+    <string name="scan_failed">Scan failed: %1$s</string>
+    <string name="notification_permission_denied">Notifications are disabled. Monitoring reminders will not appear.</string>
+    <string name="integration_pairing_ack_pending">Pairing file written. Run the setup command in Termux, then test the integration.</string>
+
+    <string name="setup_dialog_title">Finish pairing in Termux</string>
+    <string name="setup_dialog_message">Open Termux and run this fixed setup command:\n\n%1$s\n\nThe helper stores the pairing token with mode 0600 and acknowledges the pairing. Nothing is deleted.</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_open_termux">Open Termux</string>
+    <string name="action_test">Test</string>
+    <string name="action_add">Add</string>
+    <string name="action_remove">Remove</string>
+
+    <string name="protected_add_title">Protect a Termux directory</string>
+    <string name="protected_path_hint">/data/data/com.termux/files/home/…</string>
+    <string name="protected_added">Directory protected.</string>
+    <string name="protected_add_invalid">Enter a normalized absolute path without control characters.</string>
+    <string name="protected_add_outside">Only paths inside Termux HOME or PREFIX can be protected.</string>
+    <string name="protected_add_exists">That directory is already protected.</string>
+    <string name="protected_add_helper_root">Protect a subdirectory, not the Termux HOME or PREFIX root itself.</string>
+    <string name="protected_add_failed">Could not add the protected directory.</string>
+    <string name="protected_remove_title">Remove protection?</string>
+    <string name="protected_remove_message">%1$s will no longer be protected by the app. The helper keeps its own protected list and must also be updated before cleanup.</string>
+    <string name="protected_removed">Protection removed.</string>
+    <string name="protected_remove_failed">Could not remove the protected directory.</string>
+    <string name="protected_sync_note">Protected paths are enforced by the app and rechecked by the Termux helper before deletion.</string>
+
+    <string name="integration_permission_help_title">RUN_COMMAND permission</string>
+    <string name="integration_permission_help_message">Termux must allow external apps to start the helper.\n\n1. Open Termux.\n2. Add this line to ~/.termux/termux.properties:\nallow-external-apps = true\n3. Run termux-reload-settings and restart Termux.\n4. Return here and grant the RUN_COMMAND permission.\n\nWithout this, you can still pair and process requests manually with:\n%1$s process</string>
+    <string name="integration_permission_granted">RUN_COMMAND permission granted.</string>
+    <string name="integration_permission_denied">RUN_COMMAND permission was not granted.</string>
+    <string name="integration_folder_permission_failed">Could not persist access to that folder. Choose it again.</string>
+    <string name="integration_pair_failed">Pairing failed: %1$s</string>
+    <string name="integration_test_failed">Integration test failed: %1$s</string>
+    <string name="integration_test_ok">Helper %1$s responded. Termux %2$s.</string>
+    <string name="settings_weekly_scan_summary">Schedules a daily low-storage check and a weekly scan reminder. Background jobs never delete files.</string>
+    <string name="settings_version">Version %1$s · protocol %2$s</string>
+    <string name="settings_security_note">Offline-first. No root. No arbitrary shell input. Cleanup always requires an explicit preview and confirmation.</string>
+
+    <string name="helper_setup_command_full">bash ~/.termux-manager/termux_manager.sh setup</string>
+    <string name="helper_process_command_full">bash ~/.termux-manager/termux_manager.sh process</string>
+    <string name="pairing_ack_missing">No pairing acknowledgement found yet.</string>
+</resources>

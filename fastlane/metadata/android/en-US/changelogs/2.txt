@@ -1,0 +1,8 @@
+Initial public release (0.2.0).
+
+- Dashboard, scanner, cleanup, package manager, and history screens.
+- Termux helper with scan, cleanup preview/execution, package listing, package removal, and APT cache cleanup.
+- Protected-path defaults with helper-side revalidation before deletion.
+- Local cleanup and package-operation history.
+- Monitoring notifications and scheduled background checks.
+- Settings for helper pairing, shared-folder selection, permissions, and protected paths.

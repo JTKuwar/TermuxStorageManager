@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 Termux Storage Manager contributors
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.TermuxManager" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/tsm_primary</item>
+        <item name="colorOnPrimary">@color/tsm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/tsm_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/tsm_text_primary</item>
+        <item name="colorSecondary">@color/tsm_secondary</item>
+        <item name="colorOnSecondary">@color/tsm_background</item>
+        <item name="colorSurface">@color/tsm_surface</item>
+        <item name="colorOnSurface">@color/tsm_text_primary</item>
+        <item name="colorSurfaceVariant">@color/tsm_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/tsm_text_secondary</item>
+        <item name="colorOutline">@color/tsm_outline</item>
+        <item name="android:colorBackground">@color/tsm_background</item>
+        <item name="android:windowBackground">@color/tsm_background</item>
+        <item name="android:statusBarColor">@color/tsm_background</item>
+        <item name="android:navigationBarColor">@color/tsm_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialCardViewStyle">@style/Widget.TermuxManager.Card</item>
+        <item name="materialButtonStyle">@style/Widget.TermuxManager.Button</item>
+        <item name="bottomNavigationStyle">@style/Widget.TermuxManager.BottomNavigation</item>
+        <item name="toolbarStyle">@style/Widget.TermuxManager.Toolbar</item>
+    </style>
+
+    <style name="Widget.TermuxManager.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/tsm_surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/tsm_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+
+    <style name="Widget.TermuxManager.Button" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Widget.TermuxManager.BottomNavigation"
+        parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/tsm_surface</item>
+        <item name="itemIconTint">@color/tsm_text_secondary</item>
+        <item name="itemTextColor">@color/tsm_text_secondary</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.TermuxManager.BottomNavIndicator</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.TermuxManager.BottomNavIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/tsm_primary_container</item>
+    </style>
+
+    <style name="Widget.TermuxManager.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/tsm_background</item>
+        <item name="titleTextColor">@color/tsm_text_primary</item>
+        <item name="subtitleTextColor">@color/tsm_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.TermuxManager.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/tsm_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.TermuxManager.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/tsm_text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.TermuxManager.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/tsm_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.TermuxManager.Mono" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/tsm_text_secondary</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+</resources>

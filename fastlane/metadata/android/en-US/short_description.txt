@@ -1,0 +1,1 @@
+Scan and safely reclaim storage used by Termux.

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 Termux Storage Manager contributors
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+
+<resources>
+    <color name="tsm_background">#0B0F14</color>
+    <color name="tsm_surface">#111820</color>
+    <color name="tsm_surface_variant">#17212B</color>
+    <color name="tsm_surface_high">#1D2A36</color>
+    <color name="tsm_primary">#4FD1C5</color>
+    <color name="tsm_on_primary">#05201E</color>
+    <color name="tsm_primary_container">#123B38</color>
+    <color name="tsm_secondary">#A78BFA</color>
+    <color name="tsm_text_primary">#E6EDF3</color>
+    <color name="tsm_text_secondary">#8B98A5</color>
+    <color name="tsm_outline">#2A3644</color>
+
+    <color name="tsm_safe">#22C55E</color>
+    <color name="tsm_caution">#F59E0B</color>
+    <color name="tsm_danger">#EF4444</color>
+
+    <color name="tsm_unknown">#64748B</color>
+    <color name="tsm_home">#38BDF8</color>
+    <color name="tsm_prefix">#A78BFA</color>
+    <color name="tsm_cache">#F59E0B</color>
+    <color name="tsm_other">#64748B</color>
+
+    <color name="ic_launcher_background">#0B0F14</color>
+</resources>

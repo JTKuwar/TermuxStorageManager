@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 Termux Storage Manager contributors
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_nav_dashboard"
+        android:title="@string/nav_dashboard" />
+    <item
+        android:id="@+id/nav_scanner"
+        android:icon="@drawable/ic_nav_scanner"
+        android:title="@string/nav_scanner" />
+    <item
+        android:id="@+id/nav_cleanup"
+        android:icon="@drawable/ic_nav_cleanup"
+        android:title="@string/nav_cleanup" />
+    <item
+        android:id="@+id/nav_packages"
+        android:icon="@drawable/ic_nav_packages"
+        android:title="@string/nav_packages" />
+    <item
+        android:id="@+id/nav_history"
+        android:icon="@drawable/ic_nav_history"
+        android:title="@string/nav_history" />
+</menu>

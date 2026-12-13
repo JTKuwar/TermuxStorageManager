@@ -1,0 +1,29 @@
+Termux Storage Manager is an unofficial, offline-first Android companion app for understanding and safely reclaiming storage used by Termux.
+
+It scans the Termux home and prefix, identifies cleanup candidates, deletes only user-confirmed paths, lists installed Termux packages, and allows removal of non-essential packages or clearing of the APT download cache. Cleanup operations are recorded in a local history.
+
+This app is not affiliated with, endorsed by, or maintained by the Termux project.
+
+FEATURES
+
+- Dashboard: device storage usage, Termux home and prefix sizes, reclaimable space, protected-path count, and cleanup totals.
+- Scanner: scan Termux storage and review cleanup candidates and the largest directories.
+- Cleanup: preview and confirm deletions; protected paths are rejected again by the helper.
+- Package manager: search installed Termux packages, remove non-essential packages, and clear the APT cache.
+- History: local record of cleanup and package operations.
+- Safety controls: protected paths, explicit confirmation, fixed helper commands, and pairing-token authentication.
+
+PRIVACY AND SAFETY
+
+- Offline: no INTERNET permission, no analytics, no advertising, and no telemetry.
+- No root: all operations run as the Termux user.
+- Data is accessed only through a paired Termux helper and a user-selected shared folder.
+- The helper accepts only an allowlisted set of commands; the app never sends arbitrary shell commands.
+
+REQUIREMENTS
+
+- Android 8.0 (API 26) or newer.
+- Termux installed from a trusted source such as F-Droid.
+- The Termux helper from this project's repository, plus jq and standard Termux tools.
+
+The app is a companion; most features require Termux and the helper to be installed and paired. Build and helper installation instructions are in the project README.
