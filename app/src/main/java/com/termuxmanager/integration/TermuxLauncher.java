@@ -116,6 +116,37 @@ public final class TermuxLauncher {
                         + "Termux and grant the permission, or process requests manually.");
     }
 
+    /**
+     * Installs the bundled helper by running its install script from the shared media folder.
+     * Only used when the user taps the one-tap install button and has granted RUN_COMMAND.
+     */
+    public static Result launchInstall(Context context) {
+        if (!isTermuxInstalled(context)) {
+            return Result.error("Termux is not installed");
+        }
+        if (!isRunCommandPermissionGranted(context)) {
+            return Result.error("RUN_COMMAND permission is not granted");
+        }
+        try {
+            Intent intent = new Intent();
+            intent.setClassName(HelperPaths.TERMUX_PACKAGE, HelperPaths.RUN_COMMAND_SERVICE);
+            intent.setAction(HelperPaths.RUN_COMMAND_ACTION);
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_PATH, HelperPaths.TERMUX_BASH);
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_ARGUMENTS, new String[]{
+                    HelperPaths.HELPER_SHARED_INSTALL_PATH, "--setup", "--enable-run-command"});
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_WORKDIR, HelperPaths.TERMUX_HOME);
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_BACKGROUND, true);
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_SESSION_ACTION, "3");
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_LABEL, "Termux Storage Manager");
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_DESCRIPTION,
+                    "Install the Termux Storage Manager helper");
+            context.startService(intent);
+            return Result.ok("run_command");
+        } catch (RuntimeException e) {
+            return Result.error("Could not start Termux RUN_COMMAND: " + safeMessage(e));
+        }
+    }
+
     private static Result launchRunCommand(Context context, String requestId) {
         try {
             Intent intent = new Intent();

@@ -163,18 +163,24 @@ public final class SharedStorage {
     }
 
     public boolean writeBytes(DocumentFile dir, String name, byte[] content) {
+        return writeBytes(dir, name, "application/json", content);
+    }
+
+    public boolean writeBytes(DocumentFile dir, String name, String mimeType, byte[] content) {
         if (dir == null || name == null || content == null) {
             return false;
         }
+        String mime = mimeType == null || mimeType.isEmpty()
+                ? "application/octet-stream" : mimeType;
         String tempName = name.endsWith(".json") ? name + ".tmp.json" : name + ".tmp";
-        boolean wroteTemp = writeDirect(dir, tempName, content);
+        boolean wroteTemp = writeDirect(dir, tempName, mime, content);
         if (!wroteTemp) {
-            return writeDirect(dir, name, content);
+            return writeDirect(dir, name, mime, content);
         }
         DocumentFile temp = findFile(dir, tempName);
         DocumentFile existing = findFile(dir, name);
         if (temp == null) {
-            return writeDirect(dir, name, content);
+            return writeDirect(dir, name, mime, content);
         }
         if (existing != null) {
             existing.delete();
@@ -187,15 +193,15 @@ public final class SharedStorage {
             // Fall back to a direct write below.
         }
         temp.delete();
-        return writeDirect(dir, name, content);
+        return writeDirect(dir, name, mime, content);
     }
 
-    private boolean writeDirect(DocumentFile dir, String name, byte[] content) {
+    private boolean writeDirect(DocumentFile dir, String name, String mimeType, byte[] content) {
         ContentResolver resolver = context.getContentResolver();
         DocumentFile file = findFile(dir, name);
         try {
             if (file == null) {
-                file = dir.createFile("application/json", name);
+                file = dir.createFile(mimeType, name);
             }
             if (file == null) {
                 return false;

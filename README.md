@@ -21,18 +21,47 @@ Termux Storage Manager scans the Termux home and prefix, identifies cleanup cand
 
 - Android 8.0 (API 26) or newer.
 - Termux installed from a trusted source such as F-Droid.
-- The Termux helper from this repository.
-- `jq` and standard Termux tools (`bash`, `coreutils`, `findutils`, `dpkg`, `apt`).
+- The Termux helper is bundled in the app and installed with one command.
+- Standard Termux tools (`bash`, `coreutils`, `findutils`, `dpkg`, `apt`); `jq` is installed automatically if missing.
 - Optional: Termux:Tasker for the manual request-processing fallback.
 - No root access is required.
 
 ## Installation
 
-Termux Storage Manager has not yet been published on F-Droid or GitHub Releases. Until a signed release is available, build the APK from source using the instructions below.
+Termux Storage Manager has not yet been published on F-Droid or GitHub Releases. Until a signed release is available, build and install the APK from source using the instructions below. The Termux helper is bundled inside the app, so you do **not** need `git` or a separate download.
 
-### 1. Install the Termux helper
+### 1. Prepare Termux
 
-Open Termux and run:
+Install [Termux](https://f-droid.org/packages/com.termux/) from F-Droid, open it once, and run:
+
+```bash
+termux-setup-storage
+```
+
+This grants Termux access to shared storage, which the app and helper use to exchange requests and pairing data.
+
+### 2. Install and pair from the app
+
+1. Open **Termux Storage Manager** and go to **Settings**.
+2. Tap **Select shared folder** and choose `Android/media` (recommended) or the existing `com.termuxmanager` folder.
+3. Tap **Install helper automatically**. The app copies the bundled helper into that folder, prepares the pairing file, and shows one command.
+4. Open Termux, paste the command shown by the app (it is also copied to your clipboard), and press Enter:
+
+```bash
+bash ~/storage/shared/Android/media/com.termuxmanager/helper/install.sh --setup --enable-run-command
+```
+
+5. Return to the app and tap **Test**. If prompted, grant the `RUN_COMMAND` permission.
+
+The installer offers to install `jq` with `pkg` if it is missing. If the app cannot start Termux automatically, paste the command from step 4 manually. If requests are not processed automatically later, run this in Termux:
+
+```bash
+bash ~/.termux-manager/termux_manager.sh process
+```
+
+### Manual helper installation (alternative)
+
+If you prefer to install the helper from a checkout instead:
 
 ```bash
 pkg install git jq
@@ -41,30 +70,7 @@ cd <repository-directory>/termux-helper
 bash install.sh
 ```
 
-The helper is installed to `~/.termux-manager/`. Run `termux-setup-storage` first if you have not already granted Termux access to shared storage.
-
-### 2. Install the app
-
-Build the debug APK as described in [Build from source](#build-from-source), then install it on your device.
-
-### 3. Pair the app with the helper
-
-1. Open **Termux Storage Manager** and go to **Settings**.
-2. Tap **Select shared folder** and choose `Android/media` or the existing `com.termuxmanager` folder.
-3. Tap **Pair helper**.
-4. In Termux, run the setup command shown by the app or:
-
-```bash
-bash ~/.termux-manager/termux_manager.sh setup
-bash ~/.termux-manager/termux_manager.sh enable-run-command
-```
-
-5. Return to the app, grant the `RUN_COMMAND` permission if prompted, and tap **Test** to verify the integration.
-6. If the app cannot launch the helper automatically, run this in Termux:
-
-```bash
-bash ~/.termux-manager/termux_manager.sh process
-```
+Then in the app: select the shared folder, tap **Pair helper**, and run the setup command shown by the app. The helper is installed to `~/.termux-manager/`.
 
 ## Usage
 

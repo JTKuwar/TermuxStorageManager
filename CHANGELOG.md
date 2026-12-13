@@ -14,6 +14,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - SPDX `GPL-3.0-only` licence notices in application, test, build, resource, and helper
   source files.
 - F-Droid fastlane metadata: title, short and full descriptions, and version changelog.
+- One-tap helper installation: the Termux helper scripts are bundled inside the APK and
+  Settings can copy them to the shared folder and prepare pairing without `git`.
+- `install.sh` gained `--setup` and automatically offers to install `jq` when missing.
 
 ### Changed
 

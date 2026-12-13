@@ -46,6 +46,14 @@ android {
         buildConfig true
     }
 
+    sourceSets {
+        main {
+            // Bundle the Termux helper so the app can install it without git or a separate
+            // download. The termux-helper directory remains the single source of truth.
+            assets.srcDir "$rootDir/termux-helper"
+        }
+    }
+
     packaging {
         resources {
             excludes += [

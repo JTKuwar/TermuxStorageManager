@@ -41,6 +41,7 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 import com.termuxmanager.BuildConfig;
 import com.termuxmanager.R;
 import com.termuxmanager.integration.HelperInfo;
+import com.termuxmanager.integration.HelperInstaller;
 import com.termuxmanager.integration.HelperPaths;
 import com.termuxmanager.integration.HelperProtocol;
 import com.termuxmanager.integration.IntegrationInspector;
@@ -109,6 +110,7 @@ public final class SettingsActivity extends AppCompatActivity {
                 BuildConfig.VERSION_NAME, HelperProtocol.PROTOCOL));
 
         findViewById(R.id.button_select_folder).setOnClickListener(v -> selectFolder());
+        findViewById(R.id.button_install_helper).setOnClickListener(v -> installHelperEasy());
         findViewById(R.id.button_pair_helper).setOnClickListener(v -> pairHelper());
         findViewById(R.id.button_grant_permission).setOnClickListener(v -> grantRunCommand());
         findViewById(R.id.button_copy_setup).setOnClickListener(v ->
@@ -270,6 +272,51 @@ public final class SettingsActivity extends AppCompatActivity {
             toast(getString(R.string.integration_folder_selected));
         }
         refreshIntegration();
+    }
+
+    private void installHelperEasy() {
+        if (!TermuxLauncher.isTermuxInstalled(this)) {
+            toast(getString(R.string.integration_termux_missing));
+            return;
+        }
+        if (!storage.isConfigured()) {
+            toast(getString(R.string.error_no_shared_folder));
+            return;
+        }
+        View button = findViewById(R.id.button_install_helper);
+        button.setEnabled(false);
+        integrationStatus.setText(R.string.helper_install_busy);
+        ioExecutor.execute(() -> {
+            HelperInstaller.Result result = new HelperInstaller(this).copyAndPair();
+            TermuxLauncher.Result launch = result.isOk()
+                    ? TermuxLauncher.launchInstall(this) : null;
+            runOnUiThread(() -> {
+                button.setEnabled(true);
+                if (!result.isOk()) {
+                    toast(getString(R.string.helper_install_failed, result.getMessage()));
+                    refresh();
+                    return;
+                }
+                showEasyInstallDialog(launch != null && launch.isOk());
+                refresh();
+            });
+        });
+    }
+
+    private void showEasyInstallDialog(boolean autoStarted) {
+        String command = HelperPaths.EASY_INSTALL_COMMAND;
+        String message = autoStarted
+                ? getString(R.string.helper_install_auto_message, command)
+                : getString(R.string.helper_install_manual_message, command);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.helper_install_dialog_title)
+                .setMessage(message)
+                .setPositiveButton(R.string.action_copy, (dialog, which) ->
+                        copyToClipboard(command))
+                .setNeutralButton(R.string.action_open_termux, (dialog, which) ->
+                        openTermux())
+                .setNegativeButton(R.string.dialog_ok, null)
+                .show();
     }
 
     private void pairHelper() {

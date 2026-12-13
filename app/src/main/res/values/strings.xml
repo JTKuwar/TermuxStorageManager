@@ -46,11 +46,12 @@
     <string name="integration_status_unknown">Unknown</string>
     <string name="integration_status_error">Error</string>
     <string name="integration_select_folder">Select shared folder</string>
+    <string name="integration_install_helper">Install helper automatically</string>
     <string name="integration_pair_helper">Pair helper</string>
     <string name="integration_grant_permission">Grant RUN_COMMAND permission</string>
     <string name="integration_open_termux">Open Termux</string>
     <string name="integration_copy_setup_command">Copy setup command</string>
-    <string name="integration_setup_instructions">Install the helper in Termux, select the shared folder, pair, then run the setup command inside Termux. No Termux data is readable by this app without the helper.</string>
+    <string name="integration_setup_instructions">Easiest: select the shared folder, then tap \u201cInstall helper automatically\u201d. The app copies the bundled helper and shows one command to finish in Termux. You can also install the helper manually from the repository.</string>
     <string name="integration_folder_selected">Shared folder selected</string>
     <string name="integration_folder_missing">Shared folder not selected</string>
     <string name="integration_termux_missing">Termux is not installed</string>
@@ -61,6 +62,12 @@
 
     <string name="setup_command">bash ~/.termux-manager/termux_manager.sh setup</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
+
+    <string name="helper_install_busy">Preparing the helper…</string>
+    <string name="helper_install_failed">Could not install the helper: %1$s</string>
+    <string name="helper_install_dialog_title">One step left</string>
+    <string name="helper_install_auto_message">The helper files are in your shared folder and Termux was asked to finish setup automatically.\n\nIf Termux did not run it, open Termux, paste this command, and press Enter:\n\n%1$s\n\nIf Termux reports a storage error, run termux-setup-storage once. Nothing is deleted.</string>
+    <string name="helper_install_manual_message">The helper files are now in your shared folder. Open Termux, paste this command, and press Enter:\n\n%1$s\n\nIf Termux reports a storage error, run termux-setup-storage once. Nothing is deleted.</string>
 
     <string name="status_safe">GREEN</string>
     <string name="status_caution">YELLOW</string>

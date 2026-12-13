@@ -11,10 +11,14 @@ export HOME="${HOME:-/data/data/com.termux/files/home}"
 TARGET="$HOME/.termux-manager"
 
 ENABLE_RUN_COMMAND=0
+SETUP=0
 for arg in "$@"; do
     case "$arg" in
         --enable-run-command)
             ENABLE_RUN_COMMAND=1
+            ;;
+        --setup)
+            SETUP=1
             ;;
         *)
             printf 'error: unknown option: %s\n' "$arg" >&2
@@ -22,6 +26,17 @@ for arg in "$@"; do
             ;;
     esac
 done
+
+if ! command -v jq >/dev/null 2>&1; then
+    printf 'jq is required. Attempting to install it with pkg...\n'
+    if command -v pkg >/dev/null 2>&1; then
+        pkg install -y jq || true
+    fi
+    if ! command -v jq >/dev/null 2>&1; then
+        printf 'error: jq is required. Install it with: pkg install jq\n' >&2
+        exit 1
+    fi
+fi
 
 mkdir -p -- "$TARGET/lib" || exit 1
 
@@ -64,6 +79,21 @@ if [[ -e "$HOME/storage/shared" ]]; then
     printf 'Shared mailbox is available.\n'
 else
     printf 'Run termux-setup-storage, then run the installer again (or run setup).\n'
+fi
+
+if ((SETUP == 1)); then
+    if [[ ! -e "$HOME/storage/shared" ]]; then
+        printf 'error: run termux-setup-storage first, then run this installer again.\n' >&2
+        exit 1
+    fi
+    if ((ENABLE_RUN_COMMAND == 1)); then
+        bash "$TARGET/termux_manager.sh" setup --enable-run-command || exit 1
+    else
+        bash "$TARGET/termux_manager.sh" setup || exit 1
+    fi
+    printf '\nSetup complete. Return to the app and tap "Test".\n'
+    printf 'Helper status: bash %s/termux_manager.sh status\n' "$TARGET"
+    exit 0
 fi
 
 printf '\nNext steps:\n'

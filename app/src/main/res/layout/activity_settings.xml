@@ -82,6 +82,13 @@
                         android:text="@string/integration_select_folder" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_install_helper"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/integration_install_helper" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_pair_helper"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"

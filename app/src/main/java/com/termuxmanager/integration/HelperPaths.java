@@ -56,10 +56,25 @@ public final class HelperPaths {
     public static final String DIR_EXPORTS = "exports";
     public static final String DIR_BACKUPS = "backups";
     public static final String DIR_MANIFESTS = "manifests";
+    public static final String DIR_HELPER = "helper";
 
     public static final String[] SHARED_SUBDIRS = {
             DIR_INBOX, DIR_OUTBOX, DIR_SETUP, DIR_STATE, DIR_EXPORTS, DIR_BACKUPS, DIR_MANIFESTS
     };
+
+    /**
+     * Absolute Termux-side path of the bundled install script after the app extracts the helper
+     * into the shared media folder. The command runs through the Termux shell, so the
+     * {@code ~/storage/shared} symlink and the absolute HOME path resolve to the same file.
+     */
+    public static final String SHARED_HELPER_DIR = SHARED_MEDIA_PATH + "/" + DIR_HELPER;
+    public static final String HELPER_SHARED_INSTALL_PATH = SHARED_HELPER_DIR + "/install.sh";
+
+    /**
+     * Single copy-paste command that installs, pairs, and enables RUN_COMMAND in one pass.
+     */
+    public static final String EASY_INSTALL_COMMAND =
+            "bash " + HELPER_SHARED_INSTALL_PATH + " --setup --enable-run-command";
 
     private HelperPaths() {
     }
