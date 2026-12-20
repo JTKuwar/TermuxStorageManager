@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 Termux Storage Manager contributors
+ * Copyright (C) 2026 Storage Cleaner for Termux contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -137,9 +137,9 @@ public final class TermuxLauncher {
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_WORKDIR, HelperPaths.TERMUX_HOME);
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_BACKGROUND, true);
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_SESSION_ACTION, "3");
-            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_LABEL, "Termux Storage Manager");
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_LABEL, "Storage Cleaner for Termux");
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_DESCRIPTION,
-                    "Install the Termux Storage Manager helper");
+                    "Install the Storage Cleaner for Termux helper");
             context.startService(intent);
             return Result.ok("run_command");
         } catch (RuntimeException e) {
@@ -158,9 +158,9 @@ public final class TermuxLauncher {
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_WORKDIR, HelperPaths.TERMUX_HOME);
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_BACKGROUND, true);
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_SESSION_ACTION, "3");
-            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_LABEL, "Termux Storage Manager");
+            intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_LABEL, "Storage Cleaner for Termux");
             intent.putExtra(HelperPaths.EXTRA_RUN_COMMAND_DESCRIPTION,
-                    "Process one Termux Storage Manager request");
+                    "Process one Storage Cleaner for Termux request");
             context.startService(intent);
             return Result.ok("run_command");
         } catch (RuntimeException e) {

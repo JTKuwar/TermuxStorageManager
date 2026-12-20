@@ -1,1 +1,1 @@
-Termux Storage Manager
+Storage Cleaner for Termux

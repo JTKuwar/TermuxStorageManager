@@ -1,4 +1,4 @@
-Termux Storage Manager is an unofficial, offline-first Android companion app for understanding and safely reclaiming storage used by Termux.
+Storage Cleaner for Termux is an unofficial, offline-first Android companion app for understanding and safely reclaiming storage used by Termux.
 
 It scans the Termux home and prefix, identifies cleanup candidates, deletes only user-confirmed paths, lists installed Termux packages, and allows removal of non-essential packages or clearing of the APT download cache. Cleanup operations are recorded in a local history.
 

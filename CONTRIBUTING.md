@@ -1,6 +1,6 @@
-# Contributing to Termux Storage Manager
+# Contributing to Storage Cleaner for Termux
 
-Thank you for helping improve Termux Storage Manager. This project is a security-sensitive Android and Termux utility, so changes should preserve its offline-first design, explicit confirmation flow, and least-privilege behavior.
+Thank you for helping improve Storage Cleaner for Termux. This project is a security-sensitive Android and Termux utility, so changes should preserve its offline-first design, explicit confirmation flow, and least-privilege behavior.
 
 ## Before you start
 

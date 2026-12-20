@@ -5,7 +5,7 @@
 -->
 
 <resources>
-    <string name="app_name">Termux Storage Manager</string>
+    <string name="app_name">Storage Cleaner for Termux</string>
     <string name="app_subtitle">Storage analysis and safe cleanup for Termux</string>
 
     <string name="nav_dashboard">Dashboard</string>
@@ -81,7 +81,7 @@
     <string name="notification_channel_cleanup">Cleanup results</string>
     <string name="notification_channel_cleanup_desc">Results of user-approved cleanup operations</string>
     <string name="notification_low_storage_title">Low storage</string>
-    <string name="notification_low_storage_body">Only %1$s remains available. Open Termux Storage Manager to review safe cleanup options.</string>
+    <string name="notification_low_storage_body">Only %1$s remains available. Open Storage Cleaner for Termux to review safe cleanup options.</string>
     <string name="notification_scan_reminder_title">Weekly storage scan</string>
     <string name="notification_scan_reminder_body">Run a new Termux storage scan to refresh your storage report.</string>
 

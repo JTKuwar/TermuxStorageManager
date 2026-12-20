@@ -1,10 +1,16 @@
-# Termux Storage Manager
+# Storage Cleaner for Termux
 
 An unofficial, offline-first Android companion app for understanding and safely reclaiming storage used by [Termux](https://f-droid.org/packages/com.termux/).
 
-Termux Storage Manager scans the Termux home and prefix, identifies cleanup candidates, deletes only user-confirmed paths, lists installed Termux packages, and allows removal of non-essential packages or clearing of the APT download cache. Cleanup operations are recorded in a local history.
+Storage Cleaner for Termux scans the Termux home and prefix, identifies cleanup candidates, deletes only user-confirmed paths, lists installed Termux packages, and allows removal of non-essential packages or clearing of the APT download cache. Cleanup operations are recorded in a local history.
 
 > **Unofficial project.** This application is not affiliated with, endorsed by, or maintained by the Termux project.
+
+## Download
+
+Prebuilt signed APKs are available on the [Releases](https://github.com/JTKuwar/TermuxStorageManager/releases) page. Open the latest release, download the `.apk` file, and install it on your device. After installing, follow [Installation](#installation) to set up Termux and the helper.
+
+If you prefer to build it yourself, see [Build from source](#build-from-source).
 
 ## Features
 
@@ -28,7 +34,7 @@ Termux Storage Manager scans the Termux home and prefix, identifies cleanup cand
 
 ## Installation
 
-Termux Storage Manager has not yet been published on F-Droid or GitHub Releases. Until a signed release is available, build and install the APK from source using the instructions below. The Termux helper is bundled inside the app, so you do **not** need `git` or a separate download.
+The Termux helper is bundled inside the app, so you do **not** need `git` or a separate download. Install the APK from the [Releases](https://github.com/JTKuwar/TermuxStorageManager/releases) page, or build it from source using the [Build from source](#build-from-source) instructions.
 
 ### 1. Prepare Termux
 
@@ -42,7 +48,7 @@ This grants Termux access to shared storage, which the app and helper use to exc
 
 ### 2. Install and pair from the app
 
-1. Open **Termux Storage Manager** and go to **Settings**.
+1. Open **Storage Cleaner for Termux** and go to **Settings**.
 2. Tap **Select shared folder** and choose `Android/media` (recommended) or the existing `com.termuxmanager` folder.
 3. Tap **Install helper automatically**. The app copies the bundled helper into that folder, prepares the pairing file, and shows one command.
 4. Open Termux, paste the command shown by the app (it is also copied to your clipboard), and press Enter:
@@ -111,7 +117,7 @@ Build a release APK:
 ./gradlew assembleRelease
 ```
 
-The release build is unsigned. Sign it with your own keystore and never commit signing keys or `keystore.properties`.
+Without a `keystore.properties` file the release build is unsigned. Maintainers sign official releases with their own keystore; never commit signing keys or `keystore.properties`.
 
 Run the helper tests:
 
@@ -157,4 +163,4 @@ Security issues should be reported privately as described in [SECURITY.md](SECUR
 
 Licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). See [LICENSE](LICENSE).
 
-Copyright (C) 2026 Termux Storage Manager contributors.
+Copyright (C) 2026 Storage Cleaner for Termux contributors.

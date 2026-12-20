@@ -57,7 +57,7 @@ public final class ProtectedDefaults {
             return "Android debug and signing data";
         }
         if (path.endsWith("/.termux-manager")) {
-            return "Termux Storage Manager helper";
+            return "Storage Cleaner for Termux helper";
         }
         if (path.endsWith("/android-sdk")) {
             return "Android SDK installation";

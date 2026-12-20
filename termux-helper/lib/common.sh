@@ -42,7 +42,7 @@ source "$TSM_LIB_DIR/packages.sh"
 
 tsm_usage() {
     cat <<'EOF'
-Termux Storage Manager helper
+Storage Cleaner for Termux helper
 
 Usage:
   termux_manager.sh setup [--enable-run-command]
@@ -244,7 +244,7 @@ tsm_enable_run_command() {
         cp -p -- "$props" "$backup" || return 1
         printf 'Backup: %s\n' "$backup"
     fi
-    printf '\n# Added by Termux Storage Manager setup\nallow-external-apps = true\n' \
+    printf '\n# Added by Storage Cleaner for Termux setup\nallow-external-apps = true\n' \
         >>"$props" || return 1
     if command -v termux-reload-settings >/dev/null 2>&1; then
         termux-reload-settings >/dev/null 2>&1 || true
@@ -748,7 +748,7 @@ tsm_ping_cli() {
 }
 
 tsm_doctor() {
-    printf 'Termux Storage Manager helper %s\n' "$TSM_VERSION"
+    printf 'Storage Cleaner for Termux helper %s\n' "$TSM_VERSION"
     printf 'Protocol: %s\n' "$TSM_PROTOCOL"
     printf 'HOME: %s\n' "$tsm_home"
     printf 'PREFIX: %s\n' "$tsm_prefix"
